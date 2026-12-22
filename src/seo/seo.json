@@ -1,0 +1,87 @@
+{
+  "siteUrl": "https://skoryna.com",
+  "email": "info@skoryna.com",
+  "brand": "SKORYNA",
+  "locales": {
+    "uk": {
+      "path": "/uk/",
+      "htmlLang": "uk",
+      "ogLocale": "uk_UA",
+      "title": "SKORYNA | РЧ-екранування для МРТ: клітки Фарадея, двері, вікна",
+      "description": "РЧ-екранування для кімнат МРТ в Україні: клітки Фарадея, екрановані двері та вікна, квенч-труби. Заміри, проєктування, виготовлення і монтаж під ключ.",
+      "ogAlt": "SKORYNA: РЧ-екранування для МРТ"
+    },
+    "en": {
+      "path": "/en/",
+      "htmlLang": "en",
+      "ogLocale": "en_US",
+      "title": "SKORYNA | MRI RF Shielding: Faraday Cages, Doors and Windows",
+      "description": "RF shielding for MRI rooms, made in Ukraine: Faraday cages, shielded doors and windows, quench pipes. Site measurements, design, manufacturing and installation, turnkey.",
+      "ogAlt": "SKORYNA: MRI RF shielding"
+    }
+  },
+  "jsonLd": {
+    "uk": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "{{SITE}}/#business",
+          "name": "SKORYNA",
+          "url": "{{SITE}}/uk/",
+          "email": "info@skoryna.com",
+          "description": "РЧ-екранування для МРТ: клітки Фарадея, екрановані двері та вікна, квенч-труби. Проєктування, виготовлення і монтаж в Україні для об’єктів в Україні та за кордоном.",
+          "address": { "@type": "PostalAddress", "addressCountry": "UA" },
+          "areaServed": [
+            { "@type": "Country", "name": "Україна" },
+            { "@type": "Place", "name": "Весь світ" }
+          ],
+          "knowsAbout": ["клітка Фарадея", "клітка Фарадея для МРТ", "РЧ-екранування МРТ", "РЧ-екрановані двері", "РЧ-екрановані вікна", "квенч-труби МРТ", "електромагнітне екранування"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "{{SITE}}/#website",
+          "url": "{{SITE}}/",
+          "name": "SKORYNA",
+          "inLanguage": ["uk", "en"],
+          "publisher": { "@id": "{{SITE}}/#business" }
+        },
+        { "@type": "Service", "name": "РЧ-клітки для МРТ", "serviceType": "Клітка Фарадея для МРТ", "provider": { "@id": "{{SITE}}/#business" } },
+        { "@type": "Service", "name": "РЧ-екрановані двері", "serviceType": "РЧ-екрановані двері для МРТ", "provider": { "@id": "{{SITE}}/#business" } },
+        { "@type": "Service", "name": "РЧ-екрановані вікна", "serviceType": "РЧ-екрановані вікна для МРТ", "provider": { "@id": "{{SITE}}/#business" } },
+        { "@type": "Service", "name": "Квенч-труби", "serviceType": "Квенч-труби для МРТ", "provider": { "@id": "{{SITE}}/#business" } }
+      ]
+    },
+    "en": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "ProfessionalService",
+          "@id": "{{SITE}}/#business",
+          "name": "SKORYNA",
+          "url": "{{SITE}}/en/",
+          "email": "info@skoryna.com",
+          "description": "MRI RF shielding: Faraday cages, shielded doors and windows, quench pipes. Designed, manufactured and installed from Ukraine for facilities in Ukraine and abroad.",
+          "address": { "@type": "PostalAddress", "addressCountry": "UA" },
+          "areaServed": [
+            { "@type": "Country", "name": "Ukraine" },
+            { "@type": "Place", "name": "Worldwide" }
+          ],
+          "knowsAbout": ["Faraday cages", "MRI Faraday cages", "MRI RF shielding", "RF shielded doors", "RF shielded windows", "MRI quench pipes", "electromagnetic shielding"]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "{{SITE}}/#website",
+          "url": "{{SITE}}/",
+          "name": "SKORYNA",
+          "inLanguage": ["uk", "en"],
+          "publisher": { "@id": "{{SITE}}/#business" }
+        },
+        { "@type": "Service", "name": "MRI RF cages", "serviceType": "MRI Faraday cage", "provider": { "@id": "{{SITE}}/#business" } },
+        { "@type": "Service", "name": "RF shielded doors", "serviceType": "RF shielded doors for MRI", "provider": { "@id": "{{SITE}}/#business" } },
+        { "@type": "Service", "name": "RF shielded windows", "serviceType": "RF shielded windows for MRI", "provider": { "@id": "{{SITE}}/#business" } },
+        { "@type": "Service", "name": "Quench pipes", "serviceType": "MRI quench pipes", "provider": { "@id": "{{SITE}}/#business" } }
+      ]
+    }
+  }
+}
