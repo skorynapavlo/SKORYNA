@@ -81,9 +81,9 @@ const HeroSection = () => {
         src={heroPhoto}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_49%] opacity-60"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_49%] opacity-80"
       />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/70 to-primary/40 md:bg-gradient-to-r md:from-primary md:via-primary/75 md:to-primary/10" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/60 to-primary/25 md:bg-gradient-to-r md:from-primary md:via-primary/65 md:to-transparent" />
 
       <div className="container flex flex-1 flex-col justify-center py-6 [@media(max-height:600px)]:py-3">
         <h1 className="max-w-3xl font-display text-[1.75rem] font-medium leading-tight tracking-[-0.02em] md:text-[clamp(1.9rem,5.5svh,3rem)] [@media(max-height:600px)]:text-[1.5rem]">
