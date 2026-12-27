@@ -17,9 +17,9 @@ const Header = () => {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 backdrop-blur">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/90 backdrop-blur [@media(prefers-reduced-transparency:reduce)]:bg-background [@media(prefers-contrast:more)]:bg-background">
       <div className="container flex h-16 items-center justify-between">
-        <a href="#" aria-label="SKORYNA" className="flex items-center">
+        <a href="#" aria-label="SKORYNA" className="flex min-h-11 items-center">
           <img src={logo} alt="SKORYNA" width={1800} height={159} className="h-4 w-auto md:h-5" />
         </a>
 
@@ -28,7 +28,7 @@ const Header = () => {
             <a
               key={l.href}
               href={l.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {l.label}
             </a>
@@ -40,7 +40,7 @@ const Header = () => {
           <LanguageSwitcher />
           <button
             type="button"
-            className="p-2 text-foreground"
+            className="flex h-11 w-11 items-center justify-center text-foreground"
             onClick={() => setOpen(!open)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -58,7 +58,7 @@ const Header = () => {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="block py-2 text-base font-medium text-foreground"
+              className="flex min-h-11 items-center text-base font-medium text-foreground"
             >
               {l.label}
             </a>

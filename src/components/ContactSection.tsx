@@ -51,13 +51,13 @@ const ContactSection = () => {
   return (
     <section id="contact" className="bg-background py-20 md:py-28">
       <div className="container grid gap-12 md:grid-cols-12 md:gap-8">
-        <div className="md:col-span-4">
-          <h2 className="font-display text-2xl font-medium leading-tight md:text-3xl">{t.contact.title}</h2>
+        <div className="min-w-0 md:col-span-4">
+          <h2 className="font-display text-2xl font-medium leading-tight md:text-xl lg:text-3xl">{t.contact.title}</h2>
           <p className="mt-5 leading-relaxed text-muted-foreground">{t.contact.description}</p>
           <a
             href={`mailto:${site.email}`}
             onClick={() => (window as GtagWindow).gtag?.("event", "email_click")}
-            className="mt-8 inline-flex items-center gap-3 font-medium text-foreground underline decoration-accent decoration-2 underline-offset-4"
+            className="mt-8 inline-flex min-h-11 items-center gap-3 font-medium text-foreground underline decoration-accent decoration-2 underline-offset-4"
           >
             <Mail className="h-5 w-5 text-accent" aria-hidden="true" />
             {site.email}
@@ -77,7 +77,7 @@ const ContactSection = () => {
 
         <form
           onSubmit={handleSubmit}
-          className="space-y-5 rounded-md border border-border bg-card p-6 md:col-span-8 md:p-8"
+          className="space-y-5 rounded-md border border-border bg-card p-6 min-w-0 md:col-span-8 md:p-8"
         >
           <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           <div className="grid gap-5 sm:grid-cols-2">

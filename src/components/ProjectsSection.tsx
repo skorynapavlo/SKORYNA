@@ -1,5 +1,4 @@
-import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
 import { useI18n } from "@/i18n/I18nProvider";
 import ManufacturersTicker from "@/components/ManufacturersTicker";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
@@ -9,21 +8,20 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-  type CarouselApi,
 } from "@/components/ui/carousel";
-import cage1 from "@/assets/cage-t.jpg";
-import cage2 from "@/assets/cage-a.jpg";
-import cage3 from "@/assets/cage-b.jpg";
-import cage4 from "@/assets/cage-c.jpg";
-import cage5 from "@/assets/cage-d.jpg";
-import window1 from "@/assets/win-0_title.jpg";
-import window2 from "@/assets/win-1.jpg";
-import window3 from "@/assets/win-3.jpg";
-import window4 from "@/assets/win-4.jpg";
-import doorT from "@/assets/door-t.jpg";
-import doorA from "@/assets/door-a.jpg";
-import doorB from "@/assets/door-b.jpg";
-import doorC from "@/assets/door-c4.png";
+import cage1 from "@/assets/cage-t.webp";
+import cage2 from "@/assets/cage-a.webp";
+import cage3 from "@/assets/cage-b.webp";
+import cage4 from "@/assets/cage-c.webp";
+import cage5 from "@/assets/cage-d.webp";
+import window1 from "@/assets/win-0_title.webp";
+import window2 from "@/assets/win-1.webp";
+import window3 from "@/assets/win-3.webp";
+import window4 from "@/assets/win-4.webp";
+import doorT from "@/assets/door-t.webp";
+import doorA from "@/assets/door-a.webp";
+import doorB from "@/assets/door-b.webp";
+import doorC from "@/assets/door-c4.webp";
 import siemensLogo from "@/assets/siemens-healthineers-logo.svg";
 import geLogo from "@/assets/ge-healthcare-logo.svg";
 import philipsLogo from "@/assets/philips-logo.svg";
@@ -48,31 +46,10 @@ const manufacturerLogos: Record<string, { src: string; alt: string }> = {
 const ProjectsSection = () => {
   const { t, locale } = useI18n();
   const [openKey, setOpenKey] = useState<ItemKey | null>(null);
-  const [carouselApi, setCarouselApi] = useState<CarouselApi | null>(null);
-  const [showProjectInfo, setShowProjectInfo] = useState(false);
 
   const activeGallery = openKey ? galleries[openKey] : null;
   const isCagesGallery = openKey === "cages";
   const clients = isCagesGallery ? t.projects.clients : null;
-
-  useEffect(() => {
-    if (!carouselApi || openKey === null) {
-      setShowProjectInfo(false);
-      return;
-    }
-    let timeoutId: number | undefined;
-    const revealProjectInfo = () => {
-      setShowProjectInfo(false);
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
-      timeoutId = window.setTimeout(() => setShowProjectInfo(true), 1000);
-    };
-    revealProjectInfo();
-    carouselApi.on("select", revealProjectInfo);
-    return () => {
-      if (timeoutId !== undefined) window.clearTimeout(timeoutId);
-      carouselApi.off("select", revealProjectInfo);
-    };
-  }, [carouselApi, openKey]);
 
   return (
     <section id="projects" className="bg-background py-20 md:py-28">
@@ -88,21 +65,26 @@ const ProjectsSection = () => {
 
         <ManufacturersTicker />
 
-        <div className="grid gap-x-8 gap-y-14 md:grid-cols-3">
+        <div className="grid gap-x-8 gap-y-14 md:grid-cols-3 md:grid-rows-[auto_1fr] md:items-start">
           {order.map((key) => {
             const p = t.projects.items[key];
             const photos = galleries[key];
             return (
-              <article key={key} className="flex flex-col">
+              <article key={key} className={`flex min-w-0 flex-col ${key === "cages" ? "md:col-span-2 md:row-span-2" : ""}`}>
                 <button
                   type="button"
                   onClick={() => setOpenKey(key)}
                   aria-label={`${p.title}: ${t.projects.viewGallery}`}
-                  className="block aspect-[4/5] cursor-zoom-in overflow-hidden rounded-md bg-secondary"
+                  className={`group block cursor-zoom-in overflow-hidden rounded-md bg-secondary ${key === "cages" ? "aspect-[4/5]" : "aspect-square"}`}
                 >
-                  <img src={photos[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
+                  <img src={photos[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02] motion-reduce:transform-none" />
                 </button>
                 <h3 className="mt-5 font-display text-lg font-medium">{p.title}</h3>
+                {key === "cages" && (
+                  <p className="mt-1 text-sm font-medium text-accent">
+                    {t.projects.clients[0].name}, {t.projects.clients[0].location}
+                  </p>
+                )}
                 <p className="mt-2 leading-relaxed text-muted-foreground">{p.description}</p>
                 <ul className="mt-4 space-y-1 border-t border-border pt-4 text-sm">
                   {p.specs.map((s) => (
@@ -112,7 +94,7 @@ const ProjectsSection = () => {
                 <button
                   type="button"
                   onClick={() => setOpenKey(key)}
-                  className="mt-4 self-start text-sm font-medium text-accent underline underline-offset-4"
+                  className="mt-2 min-h-11 self-start text-sm font-medium text-accent underline underline-offset-4"
                 >
                   {t.projects.viewGallery} ({photos.length})
                 </button>
@@ -131,7 +113,7 @@ const ProjectsSection = () => {
           }`}
         >
           <DialogTitle className="sr-only">{openKey ? t.projects.items[openKey].title : ""}</DialogTitle>
-          <Carousel setApi={setCarouselApi} className="relative h-auto w-full min-w-0 max-w-full overflow-visible md:h-full">
+          <Carousel opts={{ breakpoints: { "(prefers-reduced-motion: reduce)": { duration: 0 } } }} className="relative h-auto w-full min-w-0 max-w-full overflow-visible md:h-full">
             <CarouselContent className="ml-0 h-auto w-full min-w-0 max-w-full md:h-full">
               {(activeGallery ?? []).map((src, idx) => {
                 const project = clients?.[idx];
@@ -163,10 +145,7 @@ const ProjectsSection = () => {
                         />
 
                         {project && (
-                          <motion.div
-                            initial={{ opacity: 0, y: 8 }}
-                            animate={{ opacity: showProjectInfo ? 1 : 0, y: showProjectInfo ? 0 : 8 }}
-                            transition={{ duration: 0.45, ease: "easeOut" }}
+                          <div
                             className="pointer-events-none absolute bottom-4 left-4 right-4 z-10 hidden md:bottom-6 md:left-6 md:right-6 md:block"
                           >
                             <div className="inline-block max-w-full rounded-md bg-white/70 px-4 py-3 shadow-lg backdrop-blur-sm md:px-5 md:py-4">
@@ -178,7 +157,7 @@ const ProjectsSection = () => {
                                 </div>
                               )}
                             </div>
-                          </motion.div>
+                          </div>
                         )}
                       </div>
 
@@ -198,8 +177,8 @@ const ProjectsSection = () => {
                 );
               })}
             </CarouselContent>
-            <CarouselPrevious className="!left-2 !top-1/2 !z-50 !-translate-y-1/2 md:!top-1/2" />
-            <CarouselNext className="!right-2 !top-1/2 !z-50 !flex !-translate-y-1/2 md:!right-2 md:!top-1/2" />
+            <CarouselPrevious className="!left-2 !h-11 !w-11 !top-1/2 !z-50 !-translate-y-1/2 md:!top-1/2" />
+            <CarouselNext className="!right-2 !h-11 !w-11 !top-1/2 !z-50 !flex !-translate-y-1/2 md:!right-2 md:!top-1/2" />
           </Carousel>
         </DialogContent>
       </Dialog>

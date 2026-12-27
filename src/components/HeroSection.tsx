@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/I18nProvider";
-import logo from "@/assets/skoryna-logo.png";
+import heroPhoto from "@/assets/hero-rf-cage.webp";
 
 // Signal strength before and after the shield. Drawn in SVG user units.
 const W = 1200;
@@ -76,25 +76,15 @@ const HeroSection = () => {
   const { t } = useI18n();
 
   return (
-    <section className="bg-background pb-20 pt-28 md:pb-28 md:pt-36">
+    <section className="bg-background pb-16 pt-24 md:pb-20 md:pt-28">
       <div className="container">
-        <img
-          src={logo}
-          alt="SKORYNA"
-          width={1800}
-          height={159}
-          className="block h-auto w-full"
-        />
-
-        <AttenuationWave label={t.hero.waveLabel} alt={t.hero.waveAlt} />
-
-        <div className="mt-16 grid gap-8 md:mt-20 md:grid-cols-12 md:gap-8">
-          <h1 className="font-display text-2xl font-medium leading-snug md:col-span-7 md:text-[2rem] md:leading-snug">
-            {t.hero.title}
-          </h1>
-          <div className="md:col-span-5">
-            <p className="max-w-md text-lg leading-relaxed text-muted-foreground">{t.hero.lead}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+        <div className="grid items-center gap-8 md:grid-cols-12">
+          <div className="min-w-0 md:col-span-6">
+            <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.02em] lg:text-[2.5rem]">
+              {t.hero.title}
+            </h1>
+            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{t.hero.lead}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <Button size="lg" asChild>
                 <a href="#projects">
                   {t.hero.viewProjects} <ArrowRight className="ml-2 h-4 w-4" />
@@ -105,6 +95,18 @@ const HeroSection = () => {
               </Button>
             </div>
           </div>
+          <div className="min-w-0 md:col-span-6">
+            <img
+              src={heroPhoto}
+              alt={t.projects.items.cages.title}
+              width={1600}
+              height={1664}
+              className="aspect-[4/3] w-full rounded-md object-cover md:aspect-square"
+            />
+          </div>
+        </div>
+        <div className="pb-6">
+          <AttenuationWave label={t.hero.waveLabel} alt={t.hero.waveAlt} />
         </div>
       </div>
     </section>

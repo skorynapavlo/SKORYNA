@@ -19,13 +19,13 @@ const Footer = () => {
           <div>
             <img src={logo} alt="SKORYNA" width={1800} height={159} className="h-4 w-auto md:h-5" />
             <p className="mt-3 text-sm text-primary-foreground/70">{t.footer.tagline}</p>
-            <a href={`mailto:${site.email}`} className="mt-2 inline-block text-sm text-primary-foreground/70 underline underline-offset-4 hover:text-primary-foreground">
+            <a href={`mailto:${site.email}`} className="mt-2 flex min-h-11 w-fit items-center text-sm text-primary-foreground/70 underline underline-offset-4 hover:text-primary-foreground">
               {site.email}
             </a>
           </div>
           <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-primary-foreground/70">
             {links.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-primary-foreground">
+              <a key={l.href} href={l.href} className="inline-flex min-h-11 items-center hover:text-primary-foreground">
                 {l.label}
               </a>
             ))}

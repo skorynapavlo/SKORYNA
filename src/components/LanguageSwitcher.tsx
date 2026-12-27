@@ -22,7 +22,7 @@ const LanguageSwitcher = () => {
           title={o.name}
           aria-current={o.locale === locale ? "true" : undefined}
           className={cn(
-            "px-2 py-1 text-sm font-medium transition-colors",
+            "inline-flex min-h-11 min-w-11 items-center justify-center text-sm font-medium transition-colors",
             o.locale === locale
               ? "text-foreground underline decoration-accent decoration-2 underline-offset-[6px]"
               : "text-muted-foreground hover:text-foreground"

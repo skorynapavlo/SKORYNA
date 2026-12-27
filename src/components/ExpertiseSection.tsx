@@ -16,7 +16,7 @@ const ExpertiseSection = () => {
             className="flex flex-col gap-1 border-t border-primary-foreground/15 py-4 sm:flex-row sm:items-baseline sm:justify-between"
           >
             <dt className="text-primary-foreground/70">{s.label}</dt>
-            <dd className="font-display text-xl font-medium text-signal">{s.value}</dd>
+            <dd className="font-display text-3xl font-medium tabular-nums text-signal md:text-4xl">{s.value}</dd>
           </div>
         ))}
       </dl>

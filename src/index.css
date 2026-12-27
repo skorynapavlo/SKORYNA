@@ -92,6 +92,14 @@
     letter-spacing: -0.01em;
   }
 
+  h1, h2 {
+    letter-spacing: -0.02em;
+  }
+
+  h4, h5, h6 {
+    letter-spacing: 0;
+  }
+
   :focus-visible {
     outline: 2px solid hsl(var(--accent));
     outline-offset: 3px;
@@ -133,4 +141,8 @@ body {
 #root {
   padding: 0;
   max-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [role="dialog"] { animation: none !important; }
 }
