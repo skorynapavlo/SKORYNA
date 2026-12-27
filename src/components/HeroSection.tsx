@@ -81,7 +81,7 @@ const HeroSection = () => {
         src={heroPhoto}
         alt=""
         aria-hidden="true"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_50%] opacity-60"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_49%] opacity-60"
       />
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/70 to-primary/40 md:bg-gradient-to-r md:from-primary md:via-primary/75 md:to-primary/10" />
 
