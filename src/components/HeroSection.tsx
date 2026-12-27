@@ -21,13 +21,13 @@ const sine = (from: number, to: number, amp: number) => {
 };
 
 const AttenuationWave = ({ label, alt }: { label: string; alt: string }) => (
-  <figure className="relative mt-8 md:mt-10">
+  <figure className="relative">
     <svg
       viewBox={`0 0 ${W} ${H}`}
       preserveAspectRatio="none"
       role="img"
       aria-label={alt}
-      className="block h-20 w-full md:h-28"
+      className="block h-14 w-full md:h-[clamp(3.5rem,11svh,7rem)] [@media(max-height:600px)]:h-10"
     >
       <defs>
         <clipPath id="clip-before">
@@ -43,7 +43,7 @@ const AttenuationWave = ({ label, alt }: { label: string; alt: string }) => (
           <path
             d={sine(-PERIOD, BAR_X + PERIOD, 30)}
             fill="none"
-            stroke="hsl(var(--primary))"
+            stroke="hsl(var(--primary-foreground))"
             strokeWidth="2.5"
             vectorEffect="non-scaling-stroke"
           />
@@ -54,17 +54,17 @@ const AttenuationWave = ({ label, alt }: { label: string; alt: string }) => (
           <path
             d={sine(BAR_X - PERIOD, W + PERIOD, 2.5)}
             fill="none"
-            stroke="hsl(var(--primary))"
+            stroke="hsl(var(--primary-foreground))"
             strokeOpacity="0.55"
             strokeWidth="2"
             vectorEffect="non-scaling-stroke"
           />
         </g>
       </g>
-      <rect x={BAR_X - BAR_W / 2} y="4" width={BAR_W} height={H - 8} fill="hsl(var(--accent))" />
+      <rect x={BAR_X - BAR_W / 2} y="4" width={BAR_W} height={H - 8} fill="hsl(var(--signal))" />
     </svg>
     <figcaption
-      className="absolute top-full mt-2 -translate-x-1/2 whitespace-nowrap text-xs font-medium text-accent md:text-sm"
+      className="absolute top-full mt-2 -translate-x-1/2 whitespace-nowrap text-xs font-medium text-signal md:text-sm"
       style={{ left: `${(BAR_X / W) * 100}%` }}
     >
       {label}
@@ -76,38 +76,34 @@ const HeroSection = () => {
   const { t } = useI18n();
 
   return (
-    <section className="bg-background pb-16 pt-24 md:pb-20 md:pt-28">
-      <div className="container">
-        <div className="grid items-center gap-8 md:grid-cols-12">
-          <div className="min-w-0 md:col-span-6">
-            <h1 className="font-display text-[1.75rem] font-medium leading-tight tracking-[-0.02em] lg:text-[2.5rem]">
-              {t.hero.title}
-            </h1>
-            <p className="mt-5 max-w-md text-lg leading-relaxed text-muted-foreground">{t.hero.lead}</p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button size="lg" asChild>
-                <a href="#projects">
-                  {t.hero.viewProjects} <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-              </Button>
-              <Button size="lg" variant="outline" asChild>
-                <a href="#contact">{t.hero.discuss}</a>
-              </Button>
-            </div>
-          </div>
-          <div className="min-w-0 md:col-span-6">
-            <img
-              src={heroPhoto}
-              alt={t.projects.items.cages.title}
-              width={1600}
-              height={1664}
-              className="aspect-[4/3] w-full rounded-md object-cover md:aspect-square"
-            />
-          </div>
+    <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-primary pt-16 text-primary-foreground">
+      <img
+        src={heroPhoto}
+        alt=""
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_50%] opacity-60"
+      />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/70 to-primary/40 md:bg-gradient-to-r md:from-primary md:via-primary/75 md:to-primary/10" />
+
+      <div className="container flex flex-1 flex-col justify-center py-6 [@media(max-height:600px)]:py-3">
+        <h1 className="max-w-3xl font-display text-[1.75rem] font-medium leading-tight tracking-[-0.02em] md:text-[clamp(1.9rem,5.5svh,3rem)] [@media(max-height:600px)]:text-[1.5rem]">
+          {t.hero.title}
+        </h1>
+        <p className="mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/85 md:text-lg [@media(max-height:600px)]:hidden">{t.hero.lead}</p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap [@media(max-height:600px)]:mt-4 [@media(max-height:600px)]:gap-2">
+          <Button size="lg" variant="secondary" asChild>
+            <a href="#projects">
+              {t.hero.viewProjects} <ArrowRight className="ml-2 h-4 w-4" />
+            </a>
+          </Button>
+          <Button size="lg" variant="outline" className="border-primary-foreground/50 bg-transparent hover:bg-primary-foreground/10 hover:text-primary-foreground" asChild>
+            <a href="#contact">{t.hero.discuss}</a>
+          </Button>
         </div>
-        <div className="pb-6">
-          <AttenuationWave label={t.hero.waveLabel} alt={t.hero.waveAlt} />
-        </div>
+      </div>
+
+      <div className="container pb-12 [@media(max-height:600px)]:pb-8">
+        <AttenuationWave label={t.hero.waveLabel} alt={t.hero.waveAlt} />
       </div>
     </section>
   );

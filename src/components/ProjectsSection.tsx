@@ -79,7 +79,10 @@ const ProjectsSection = () => {
                 >
                   <img src={photos[0]} alt={p.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-200 ease-out group-hover:scale-[1.02] motion-reduce:transform-none" />
                 </button>
-                <h3 className="mt-5 font-display text-lg font-medium">{p.title}</h3>
+                <div className="mt-5 flex items-baseline gap-3 border-t-2 border-accent pt-3">
+                  <span aria-hidden="true" className="font-display text-sm text-accent">0{order.indexOf(key) + 1}</span>
+                  <h3 className="font-display text-lg font-medium">{p.title}</h3>
+                </div>
                 {key === "cages" && (
                   <p className="mt-1 text-sm font-medium text-accent">
                     {t.projects.clients[0].name}, {t.projects.clients[0].location}
