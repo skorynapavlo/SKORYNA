@@ -7,6 +7,7 @@ const ExpertiseSection = () => {
 
   return (
     <SectionLayout id="expertise" title={e.title} dark>
+      <p className="mb-3 font-display text-xl font-medium md:text-2xl">{e.headline}</p>
       <p className="max-w-2xl text-lg leading-relaxed text-primary-foreground/80">{e.lead}</p>
 
       <dl className="mt-10 border-b border-primary-foreground/15">

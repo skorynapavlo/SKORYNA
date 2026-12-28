@@ -11,7 +11,7 @@ const ExperienceSection = () => {
             <p className="font-display text-sm font-medium text-accent sm:pt-1">{r.period}</p>
             <div>
               <p className="text-lg font-medium">{r.role}</p>
-              <p className="mt-1 text-muted-foreground">{r.desc}</p>
+              <p className="mt-1 whitespace-pre-line text-muted-foreground">{r.desc}</p>
             </div>
           </div>
         ))}

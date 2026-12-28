@@ -86,20 +86,25 @@ const HeroSection = () => {
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/60 to-primary/25 md:bg-gradient-to-r md:from-primary md:via-primary/65 md:to-transparent" />
 
       <div className="container flex flex-1 flex-col justify-center py-6 [@media(max-height:600px)]:py-3">
-        <h1 className="max-w-3xl font-display text-[1.75rem] font-medium leading-tight tracking-[-0.02em] md:text-[clamp(1.9rem,5.5svh,3rem)] [@media(max-height:600px)]:text-[1.5rem]">
+        <h1 className="md:whitespace-pre-line max-w-3xl font-display text-[1.75rem] font-medium leading-tight tracking-[-0.02em] md:text-[clamp(1.9rem,5.5svh,3rem)] [@media(max-height:600px)]:text-[1.5rem]">
           {t.hero.title}
         </h1>
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/85 md:text-lg [@media(max-height:600px)]:hidden">{t.hero.lead}</p>
+        <p className="md:whitespace-pre-line mt-4 max-w-xl text-base leading-relaxed text-primary-foreground/85 md:text-lg [@media(max-height:600px)]:hidden">{t.hero.lead}</p>
         <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap [@media(max-height:600px)]:mt-4 [@media(max-height:600px)]:gap-2">
           <Button size="lg" variant="secondary" asChild>
-            <a href="#projects">
-              {t.hero.viewProjects} <ArrowRight className="ml-2 h-4 w-4" />
+            <a href="#contact">
+              {t.hero.discuss} <ArrowRight className="ml-2 h-4 w-4" />
             </a>
           </Button>
           <Button size="lg" variant="outline" className="border-primary-foreground/50 bg-transparent hover:bg-primary-foreground/10 hover:text-primary-foreground" asChild>
-            <a href="#contact">{t.hero.discuss}</a>
+            <a href="#projects">{t.hero.viewProjects}</a>
           </Button>
         </div>
+        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-primary-foreground/85 [@media(max-height:600px)]:hidden">
+          {t.hero.stats.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
       </div>
 
       <div className="container pb-12 [@media(max-height:600px)]:pb-8">
