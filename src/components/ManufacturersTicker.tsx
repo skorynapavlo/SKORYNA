@@ -3,7 +3,6 @@ import geLogo from "@/assets/ge-healthcare-logo.svg";
 import philipsLogo from "@/assets/philips-logo.svg";
 import canonLogo from "@/assets/canon-wordmark.svg";
 import fujifilmLogo from "@/assets/fujifilm-logo.svg";
-import { useI18n } from "@/i18n/I18nProvider";
 
 const logos = [
   { src: siemensLogo, alt: "Siemens Healthineers" },
@@ -13,26 +12,28 @@ const logos = [
   { src: fujifilmLogo, alt: "Fujifilm Healthcare" },
 ];
 
-const ManufacturersTicker = () => {
-  const { t } = useI18n();
-  return (
-    <div className="mb-14 border-y border-border py-6">
-      <p className="mb-5 text-sm text-muted-foreground">{t.projects.tickerLabel}</p>
-      <ul className="flex flex-wrap items-center gap-x-10 gap-y-5 md:gap-x-14">
-        {logos.map((logo) => (
-          <li key={logo.alt} className="flex h-8 items-center md:h-10">
-            <img
-              src={logo.src}
-              alt={logo.alt}
-              className="h-full w-auto max-w-[120px] object-contain opacity-70 grayscale md:max-w-[150px]"
-              loading="lazy"
-              decoding="async"
-            />
-          </li>
-        ))}
-      </ul>
+// Each half holds the set twice, so it is always wider than the container and leaves no gap.
+const half = [...logos, ...logos];
+
+const ManufacturersTicker = () => (
+  <div className="mb-14 overflow-hidden border-y border-border py-6">
+    <div className="marquee flex w-max">
+      {[...half, ...half].map((logo, i) => (
+        <div
+          key={i}
+          aria-hidden={i >= logos.length}
+          className={`flex h-10 shrink-0 items-center px-8 md:h-12 md:px-12 ${i >= logos.length ? "marquee-copy" : ""}`}
+        >
+          <img
+            src={logo.src}
+            alt={i < logos.length ? logo.alt : ""}
+            className="h-full w-auto max-w-[120px] object-contain md:max-w-[160px]"
+            decoding="async"
+          />
+        </div>
+      ))}
     </div>
-  );
-};
+  </div>
+);
 
 export default ManufacturersTicker;

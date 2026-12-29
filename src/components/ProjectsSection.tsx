@@ -83,17 +83,7 @@ const ProjectsSection = () => {
                   <span aria-hidden="true" className="font-display text-sm text-accent">0{order.indexOf(key) + 1}</span>
                   <h3 className="font-display text-lg font-medium">{p.title}</h3>
                 </div>
-                {key === "cages" && (
-                  <p className="mt-1 text-sm font-medium text-accent">
-                    {t.projects.clients[0].name}, {t.projects.clients[0].location}
-                  </p>
-                )}
                 <p className="mt-2 leading-relaxed text-muted-foreground">{p.description}</p>
-                <ul className="mt-4 space-y-1 border-t border-border pt-4 text-sm">
-                  {p.specs.map((s) => (
-                    <li key={s}>{s}</li>
-                  ))}
-                </ul>
                 <button
                   type="button"
                   onClick={() => setOpenKey(key)}

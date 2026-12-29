@@ -146,3 +146,26 @@ body {
 @media (prefers-reduced-motion: reduce) {
   [role="dialog"] { animation: none !important; }
 }
+
+.marquee {
+  animation: marquee 40s linear infinite;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: 1.25rem;
+  }
+  .marquee-copy {
+    display: none;
+  }
+}

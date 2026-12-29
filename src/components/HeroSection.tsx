@@ -100,11 +100,6 @@ const HeroSection = () => {
             <a href="#projects">{t.hero.viewProjects}</a>
           </Button>
         </div>
-        <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-1 text-sm font-medium text-primary-foreground/85 [@media(max-height:600px)]:hidden">
-          {t.hero.stats.map((x) => (
-            <li key={x}>{x}</li>
-          ))}
-        </ul>
       </div>
 
       <div className="container pb-12 [@media(max-height:600px)]:pb-8">

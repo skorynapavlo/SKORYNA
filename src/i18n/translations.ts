@@ -11,7 +11,6 @@ const en = {
     language: "Language",
   },
   hero: {
-    stats: ["Up to 100 dB attenuation", "4–8 weeks to installation", "20+ years in MRI and CT"],
     title: "MRI RF cages,\nfrom site survey to handover",
     lead: "Keep outside radio noise away from your scanner.\nWe design, build and install cages,\ndoors, windows and quench pipes.\nIn Ukraine and abroad.",
     viewProjects: "View our work",
@@ -21,8 +20,8 @@ const en = {
   },
   about: {
     title: "About",
-    p1: "I have worked with MRI and CT for over 20 years, ten of them as head of a service department, seeing how equipment performs after installation. Since 2019 I have run a company that makes RF shielding.",
-    p2: "So I design each room for more than the drawings: for the people who will work in it and service the scanner.",
+    p1: "I started as an MRI service engineer (Philips), then spent ten years heading the service department of a company that supplied and serviced Hitachi (now Fujifilm) systems. I have completed MRI, CT and ultrasound training with Philips and Hitachi. Since 2019 I have run a company that makes RF shielding.",
+    p2: "So I know the scanner from the inside, and I design each room for more than the drawings: for the people who will work in it and service the equipment.",
   },
   expertise: {
     headline: "An MRI room ready for your scanner",
@@ -45,25 +44,24 @@ const en = {
   projects: {
     title: "Completed projects",
     description:
-      "MRI rooms we have shielded and installed in Ukraine.",
-    tickerLabel: "Designed for MRI systems from",
+      "MRI rooms built to the requirements of leading scanner manufacturers.",
     viewGallery: "View photos",
     items: {
       cages: {
         title: "RF cages",
-        description: "A shielded room built around your scanner, installed and commissioned.",
-        specs: ["0.2–3 T compatible", "Turnkey delivery"],
+        description: "A turnkey shielded room built around your scanner, from site survey to commissioning.",
+        specs: [],
       },
       doors: {
         title: "RF doors",
         description: "A continuous perimeter seal, so the door does not become the weak point.",
-        specs: ["Up to 100 dB attenuation"],
+        specs: [],
       },
       windows: {
         title: "RF windows",
         description:
           "The operator sees the patient, while a mesh layer in the glass keeps the shielding intact.",
-        specs: ["Up to 100 dB attenuation", "Anti-glare coating"],
+        specs: [],
       },
     },
     clients: [
@@ -125,7 +123,6 @@ const uk: Translations = {
     language: "Мова",
   },
   hero: {
-    stats: ["Ослаблення до 100 дБ", "4–8 тижнів до монтажу", "20+ років із МРТ та КТ"],
     title: "РЧ-клітка для МРТ:\nвід замірів до запуску",
     lead: "Щоб МРТ не заважали зовнішні радіосигнали.\nПроєктуємо, виготовляємо та монтуємо клітки,\nдвері, вікна й квенч-труби.\nВ Україні й за кордоном.",
     viewProjects: "Переглянути роботи",
@@ -135,8 +132,8 @@ const uk: Translations = {
   },
   about: {
     title: "Про мене",
-    p1: "Понад 20 років я працюю з МРТ та КТ. Десять із них очолював сервісний відділ і бачив, як працює обладнання після запуску. З 2019 року керую компанією, що виготовляє РЧ-екранування.",
-    p2: "Тому проєктую кімнату не лише під креслення, а й під людей, які в ній працюватимуть і обслуговуватимуть томограф.",
+    p1: "Я починав сервісним інженером МРТ (Philips), потім десять років керував сервісним відділом компанії, яка постачала та обслуговувала системи Hitachi (нині Fujifilm). Проходив тренінги з МРТ, КТ та УЗД у Philips і Hitachi. З 2019 року керую компанією, що виготовляє РЧ-екранування.",
+    p2: "Тому знаю томограф зсередини і проєктую кімнату не лише під креслення, а й під людей, які в ній працюватимуть та обслуговуватимуть обладнання.",
   },
   expertise: {
     headline: "Кімната МРТ, готова до томографа",
@@ -159,25 +156,24 @@ const uk: Translations = {
   projects: {
     title: "Реалізовані проєкти",
     description:
-      "Кімнати МРТ, які ми екранували та змонтували в Україні.",
-    tickerLabel: "Розраховано на системи МРТ від",
+      "Кімнати МРТ, що відповідають вимогам провідних виробників томографів.",
     viewGallery: "Дивитися фото",
     items: {
       cages: {
         title: "РЧ-клітки",
-        description: "Екранована кімната під ваш томограф, із монтажем і введенням в експлуатацію.",
-        specs: ["Сумісність 0,2–3 Тл", "Поставка під ключ"],
+        description: "Екранована кімната для вашого томографа під ключ: від замірів до введення в експлуатацію.",
+        specs: [],
       },
       doors: {
         title: "РЧ-двері",
         description: "Суцільне ущільнення по контуру, щоб двері не стали слабким місцем.",
-        specs: ["До 100 дБ ослаблення"],
+        specs: [],
       },
       windows: {
         title: "РЧ-вікна",
         description:
           "Оператор бачить пацієнта, а сітчастий прошарок у склі зберігає екранування.",
-        specs: ["До 100 дБ ослаблення", "Антиблікове покриття"],
+        specs: [],
       },
     },
     clients: [
