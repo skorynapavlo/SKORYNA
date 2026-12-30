@@ -32,7 +32,9 @@ const ContactSection = () => {
         headers: { Accept: "application/json" },
         body: formData,
       });
-      if (!response.ok) throw new Error("Form submission failed");
+      const result = await response.json().catch(() => null);
+      // The service can answer with HTTP 200 and still report a failure in the body.
+      if (!response.ok || String(result?.success) === "false") throw new Error("Form submission failed");
 
       (window as GtagWindow).gtag?.("event", "generate_lead");
       toast({ title: t.contact.toastTitle, description: t.contact.toastDescription });
@@ -83,20 +85,20 @@ const ContactSection = () => {
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="contact-name" className="mb-1.5 block text-sm font-medium">{t.contact.nameLabel}</label>
-              <Input id="contact-name" name="name" autoComplete="name" placeholder={t.contact.namePlaceholder} required />
+              <Input id="contact-name" name="name" maxLength={100} autoComplete="name" placeholder={t.contact.namePlaceholder} required />
             </div>
             <div>
               <label htmlFor="contact-company" className="mb-1.5 block text-sm font-medium">{t.contact.companyLabel}</label>
-              <Input id="contact-company" name="company" autoComplete="organization" placeholder={t.contact.companyPlaceholder} />
+              <Input id="contact-company" name="company" maxLength={150} autoComplete="organization" placeholder={t.contact.companyPlaceholder} />
             </div>
           </div>
           <div>
             <label htmlFor="contact-email" className="mb-1.5 block text-sm font-medium">{t.contact.emailLabel}</label>
-            <Input id="contact-email" name="email" type="email" autoComplete="email" placeholder={t.contact.emailPlaceholder} required />
+            <Input id="contact-email" name="email" maxLength={254} type="email" autoComplete="email" placeholder={t.contact.emailPlaceholder} required />
           </div>
           <div>
             <label htmlFor="contact-details" className="mb-1.5 block text-sm font-medium">{t.contact.detailsLabel}</label>
-            <Textarea id="contact-details" name="message" placeholder={t.contact.detailsPlaceholder} rows={5} required />
+            <Textarea id="contact-details" name="message" maxLength={4000} placeholder={t.contact.detailsPlaceholder} rows={5} required />
           </div>
           <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={loading}>
             {loading ? t.contact.sending : (<>{t.contact.send} <Send className="ml-2 h-4 w-4" /></>)}
