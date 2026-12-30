@@ -13,9 +13,16 @@ export default {
       },
     },
     extend: {
+      // One step larger than the Tailwind defaults, for easier reading.
+      fontSize: {
+        xs: ["0.875rem", { lineHeight: "1.25rem" }],
+        sm: ["1rem", { lineHeight: "1.5rem" }],
+        base: ["1.125rem", { lineHeight: "1.75rem" }],
+        lg: ["1.25rem", { lineHeight: "1.875rem" }],
+      },
       fontFamily: {
-        sans: ["IBM Plex Sans", "system-ui", "sans-serif"],
-        display: ["Unbounded", "IBM Plex Sans", "system-ui", "sans-serif"],
+        sans: ["Onest", "system-ui", "sans-serif"],
+        display: ["Onest", "system-ui", "sans-serif"],
       },
       colors: {
         border: "hsl(var(--border))",

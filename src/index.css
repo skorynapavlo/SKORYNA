@@ -84,11 +84,11 @@
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: 'Onest', system-ui, sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Unbounded', 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: 'Onest', system-ui, sans-serif;
     letter-spacing: -0.01em;
   }
 
