@@ -19,7 +19,7 @@ const SectionLayout = ({ id, title, children, className, dark }: Props) => (
       className
     )}
   >
-    <div className="container grid gap-10 md:grid-cols-12 md:gap-8">
+    <div className="container grid gap-10 md:grid-cols-12 md:items-baseline md:gap-8">
       <h2 className="font-display text-2xl font-medium leading-tight md:col-span-4 md:text-3xl">{title}</h2>
       <div className="md:col-span-8">{children}</div>
     </div>

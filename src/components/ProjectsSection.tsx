@@ -54,7 +54,7 @@ const ProjectsSection = () => {
   return (
     <section id="projects" className="bg-background py-20 md:py-28">
       <div className="container">
-        <div className="mb-12 grid gap-4 md:grid-cols-12 md:gap-8">
+        <div className="mb-12 grid gap-4 md:grid-cols-12 md:items-baseline md:gap-8">
           <h2 className="font-display text-2xl font-medium leading-tight md:col-span-4 md:text-3xl">
             {t.projects.title}
           </h2>

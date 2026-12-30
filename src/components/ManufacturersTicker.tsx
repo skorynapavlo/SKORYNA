@@ -28,7 +28,8 @@ const ManufacturersTicker = () => (
             src={logo.src}
             alt={i < logos.length ? logo.alt : ""}
             className="h-full w-auto max-w-[120px] object-contain md:max-w-[160px]"
-            decoding="async"
+            loading="eager"
+            decoding="sync"
           />
         </div>
       ))}

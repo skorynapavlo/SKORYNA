@@ -24,9 +24,9 @@ const en = {
     p2: "So I know the scanner from the inside, and I design each room for more than the drawings: for the people who will work in it and service the equipment.",
   },
   expertise: {
-    headline: "An MRI room ready for your scanner",
+    headline: "A turnkey shielded MRI room",
     title: "Expertise",
-    lead: "We build and install RF shielding together with the interior work: ventilation and finishing.",
+    lead: "We shield the room, install the quench pipe plus ventilation and electrics inside the cage, and finish the interior. You get a space ready for your scanner.",
     specs: [
       { label: "Attenuation", value: "up to 100 dB" },
       { label: "MRI systems", value: "0.2–3 T" },
@@ -81,7 +81,7 @@ const en = {
     rows: [
       { period: "2019 – present", role: "Founder and Technical Director", desc: "RF shielding for MRI rooms." },
       { period: "2009 – 2019", role: "Head of Service Department", desc: "Company supplying and servicing Hitachi (now Fujifilm) MRI, CT and ultrasound systems." },
-      { period: "2007 – 2009", role: "MRI Service Engineer, Philips", desc: "Maintenance of MRI scanners." },
+      { period: "2007 – 2009", role: "MRI Service Engineer", desc: "Maintenance of MRI scanners (Philips)." },
       { period: "Education and training", role: "Bachelor’s degree", desc: "Igor Sikorsky Kyiv Polytechnic Institute.\nMRI, CT and ultrasound training from Philips and Hitachi (now Fujifilm)." },
     ],
   },
@@ -136,9 +136,9 @@ const uk: Translations = {
     p2: "Тому знаю томограф зсередини і проєктую кімнату не лише під креслення, а й під людей, які в ній працюватимуть та обслуговуватимуть обладнання.",
   },
   expertise: {
-    headline: "Кімната МРТ, готова до томографа",
+    headline: "Екранована кімната МРТ під ключ",
     title: "Експертиза",
-    lead: "Виготовляємо та монтуємо РЧ-екранування разом із внутрішніми роботами: вентиляцією та оздобленням.",
+    lead: "Екрануємо кімнату, монтуємо квенч-трубу, а також вентиляцію та електрику всередині клітки, робимо оздоблення. Ви отримуєте приміщення, готове до встановлення томографа.",
     specs: [
       { label: "Ослаблення", value: "до 100 дБ" },
       { label: "Системи МРТ", value: "0,2–3 Тл" },
@@ -193,7 +193,7 @@ const uk: Translations = {
     rows: [
       { period: "2019 – дотепер", role: "Засновник і технічний директор", desc: "Виробництво РЧ-екранування для кімнат МРТ." },
       { period: "2009 – 2019", role: "Керівник сервісного відділу", desc: "Компанія з постачання та сервісу МРТ, КТ та УЗД-систем Hitachi (нині Fujifilm)." },
-      { period: "2007 – 2009", role: "Сервісний інженер МРТ, Philips", desc: "Технічне обслуговування МР-томографів." },
+      { period: "2007 – 2009", role: "Сервісний інженер МРТ", desc: "Технічне обслуговування МР-томографів (Philips)." },
       { period: "Освіта та навчання", role: "Бакалавр", desc: "КПІ ім. Ігоря Сікорського.\nТренінги з МРТ, КТ та УЗД від Philips і Hitachi (нині Fujifilm)." },
     ],
   },
