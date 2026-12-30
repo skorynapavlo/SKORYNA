@@ -81,7 +81,7 @@ const ProjectsSection = () => {
                 </button>
                 <div className="mt-5 flex items-baseline gap-3 border-t-2 border-accent pt-3">
                   <span aria-hidden="true" className="font-display text-sm text-accent">0{order.indexOf(key) + 1}</span>
-                  <h3 className="font-display text-lg font-medium">{p.title}</h3>
+                  <h3 className="font-sans text-lg font-semibold">{p.title}</h3>
                 </div>
                 <p className="mt-2 leading-relaxed text-muted-foreground">{p.description}</p>
                 <button

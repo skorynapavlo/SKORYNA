@@ -8,7 +8,7 @@ const ExperienceSection = () => {
       <div className="border-b border-border">
         {t.experience.rows.map((r) => (
           <div key={r.period} className="grid gap-1 border-t border-border py-6 sm:grid-cols-[11rem_1fr] sm:gap-6">
-            <p className="font-display text-sm font-medium text-accent sm:pt-1">{r.period}</p>
+            <p className="text-sm font-semibold tabular-nums text-accent sm:pt-1">{r.period}</p>
             <div>
               <p className="text-lg font-medium">{r.role}</p>
               <p className="mt-1 whitespace-pre-line text-muted-foreground">{r.desc}</p>

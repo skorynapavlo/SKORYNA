@@ -7,7 +7,7 @@ const AboutSection = () => {
     <SectionLayout id="about" title={t.about.title} className="border-t border-border">
       <div className="max-w-2xl space-y-5 text-lg leading-relaxed">
         <p>{t.about.p1}</p>
-        <p className="text-muted-foreground">{t.about.p2}</p>
+        <p>{t.about.p2}</p>
       </div>
     </SectionLayout>
   );

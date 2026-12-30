@@ -100,6 +100,14 @@
     letter-spacing: 0;
   }
 
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
   :focus-visible {
     outline: 2px solid hsl(var(--accent));
     outline-offset: 3px;

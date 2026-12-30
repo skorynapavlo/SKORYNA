@@ -31,7 +31,7 @@ const Footer = () => {
             ))}
           </nav>
         </div>
-        <p className="mt-10 border-t border-primary-foreground/15 pt-6 text-xs text-primary-foreground/60">
+        <p className="mt-10 border-t border-primary-foreground/15 pt-6 text-sm text-primary-foreground/60">
           © {new Date().getFullYear()} SKORYNA. {t.footer.rights}
         </p>
       </div>
